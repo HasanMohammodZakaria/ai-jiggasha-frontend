@@ -3,9 +3,8 @@ import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { env } from "../lib/env";
-// import { ThemeProvider } from "../providers/theme-provider";
+import { ThemeProvider } from "../providers/theme-provider";
 import "./globals.css";
-import { ThemeProvider } from "@/provider/theme-provider";
 
 const inter = Inter({
   subsets: ["latin"],

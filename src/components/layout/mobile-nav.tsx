@@ -1,0 +1,88 @@
+"use client";
+
+import { Menu } from "lucide-react";
+import Link from "next/link";
+
+import { cn } from "../../lib/utils";
+import { JiggashaLogo } from "../brand/jiggasha-logo";
+import { Button, buttonVariants } from "../ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "../ui/sheet";
+import { NAV_LINKS } from "./nav-links";
+
+/**
+ * Menu drawer for widths below `lg`. Built on shadcn Sheet (Radix Dialog), so focus is
+ * trapped while open, Escape and the backdrop close it, and focus returns to the trigger.
+ */
+export function MobileNav() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11 lg:hidden"
+          aria-label="Open menu"
+        >
+          <Menu aria-hidden="true" strokeWidth={1.75} className="size-5" />
+        </Button>
+      </SheetTrigger>
+
+      <SheetContent
+        side="right"
+        className="flex w-72 max-w-[85vw] flex-col gap-0 border-border-strong p-0 ease-out data-open:duration-300 data-closed:duration-200"
+      >
+        <SheetHeader className="border-b border-border p-4 pr-14">
+          <JiggashaLogo showSubtitle={false} />
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <SheetDescription className="sr-only">
+            Site navigation and account actions.
+          </SheetDescription>
+        </SheetHeader>
+
+        <nav aria-label="Mobile" className="flex flex-col gap-1 p-4">
+          {NAV_LINKS.map((link) => (
+            <SheetClose asChild key={link.href}>
+              <Link
+                href={link.href}
+                className="flex h-11 items-center rounded-md px-3 text-base text-foreground transition-colors hover:bg-accent"
+              >
+                {link.label}
+              </Link>
+            </SheetClose>
+          ))}
+        </nav>
+
+        <div className="mt-auto flex flex-col gap-2 border-t border-border p-4 sm:hidden">
+          <SheetClose asChild>
+            <Link
+              href="/register"
+              className={cn(buttonVariants(), "h-11 w-full")}
+            >
+              Get started
+            </Link>
+          </SheetClose>
+          <SheetClose asChild>
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "h-11 w-full",
+              )}
+            >
+              Log in
+            </Link>
+          </SheetClose>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}

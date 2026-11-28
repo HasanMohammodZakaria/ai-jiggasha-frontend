@@ -1,42 +1,33 @@
-import { ThemeToggle } from "../../components/layout/theme-toggle";
-import { Button } from "../../components/ui/button";
+import { PageContainer } from "../../components/shared/page-container";
+
+const PLACEHOLDER_SECTIONS = [
+  { id: "features", title: "Features" },
+  { id: "how-it-works", title: "How it works" },
+  { id: "trust", title: "Trust" },
+] as const;
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 text-card-foreground">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-semibold">Jiggasha</h1>
-            <p className="mt-1 text-muted-foreground">
-              Foundation preview: tokens, theme and fonts.
-            </p>
-          </div>
-          <ThemeToggle />
-        </div>
+    <PageContainer className="py-16">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        Ask your notes. Get answers you can verify.
+      </h1>
+      <p className="measure mt-3 text-muted-foreground">
+        Placeholder page. The landing page content is built in Step 2.
+      </p>
 
-        <p lang="bn" dir="auto" className="study-text mt-4">
-          জিজ্ঞাসা: আপনার নোট থেকেই উত্তর, পৃষ্ঠার উৎসসহ।
-        </p>
-        <p className="mt-2 text-sm text-subtle-foreground">
-          Muted hint text, for non-essential captions only.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button>Primary</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-          <span className="rounded-md bg-accent-soft px-2 py-1 text-primary">
-            Accent
-          </span>
-          <span className="text-success">Success</span>
-          <span className="text-warning">Warning</span>
-          <span className="text-destructive">Error</span>
-        </div>
-      </div>
-    </main>
+      {PLACEHOLDER_SECTIONS.map((section) => (
+        <section
+          key={section.id}
+          id={section.id}
+          className="mt-16 min-h-[50vh] scroll-mt-20"
+        >
+          <h2 className="text-xl font-semibold">{section.title}</h2>
+          <p className="mt-2 text-muted-foreground">
+            Section content arrives in Step 2.
+          </p>
+        </section>
+      ))}
+    </PageContainer>
   );
 }
