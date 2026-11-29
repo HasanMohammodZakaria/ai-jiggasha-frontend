@@ -3,6 +3,7 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 
+import { useCurrentUser } from "../../features/auth/queries";
 import { cn } from "../../lib/utils";
 import { JiggashaLogo } from "../brand/jiggasha-logo";
 import { Button, buttonVariants } from "../ui/button";
@@ -22,6 +23,8 @@ import { NAV_LINKS } from "./nav-links";
  * trapped while open, Escape and the backdrop close it, and focus returns to the trigger.
  */
 export function MobileNav() {
+  const { data: user } = useCurrentUser();
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -41,7 +44,7 @@ export function MobileNav() {
         className="flex w-72 max-w-[85vw] flex-col gap-0 border-border-strong p-0 ease-out data-open:duration-300 data-closed:duration-200"
       >
         <SheetHeader className="border-b border-border p-4 pr-14">
-          <JiggashaLogo showSubtitle={false} />
+          <JiggashaLogo />
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetDescription className="sr-only">
             Site navigation and account actions.
@@ -62,25 +65,29 @@ export function MobileNav() {
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-border p-4 sm:hidden">
-          <SheetClose asChild>
-            <Link
-              href="/register"
-              className={cn(buttonVariants(), "h-11 w-full")}
-            >
-              Get started
-            </Link>
-          </SheetClose>
-          <SheetClose asChild>
-            <Link
-              href="/login"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "h-11 w-full",
-              )}
-            >
-              Log in
-            </Link>
-          </SheetClose>
+          {user ? (
+            <SheetClose asChild>
+              <Link href="/dashboard" className={cn(buttonVariants(), "h-11 w-full")}>
+                Dashboard
+              </Link>
+            </SheetClose>
+          ) : (
+            <>
+              <SheetClose asChild>
+                <Link href="/register" className={cn(buttonVariants(), "h-11 w-full")}>
+                  Get started
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link
+                  href="/login"
+                  className={cn(buttonVariants({ variant: "outline" }), "h-11 w-full")}
+                >
+                  Log in
+                </Link>
+              </SheetClose>
+            </>
+          )}
         </div>
       </SheetContent>
     </Sheet>

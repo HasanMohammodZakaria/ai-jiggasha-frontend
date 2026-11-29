@@ -1,17 +1,13 @@
 import Link from "next/link";
 
-import { cn } from "../../lib/utils";
 import { JiggashaLogo } from "../brand/jiggasha-logo";
 import { PageContainer } from "../shared/page-container";
-import { buttonVariants } from "../ui/button";
+import { HeaderActions } from "./header-actions";
 import { MobileNav } from "./mobile-nav";
 import { NAV_LINKS } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-/**
- * Marketing header. Signed-out actions only for now; the signed-in variant
- * (Dashboard and user menu) is added together with authentication in Step 3A.
- */
+/** Marketing header. The right-hand actions depend on whether a student is signed in. */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
@@ -34,20 +30,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
-          <div className="hidden items-center gap-2 sm:flex">
-            <Link
-              href="/login"
-              className={cn(buttonVariants({ variant: "ghost" }), "h-10 px-4")}
-            >
-              Log in
-            </Link>
-            <Link
-              href="/register"
-              className={cn(buttonVariants(), "h-10 px-4")}
-            >
-              Get started
-            </Link>
-          </div>
+          <HeaderActions />
           <MobileNav />
         </div>
       </PageContainer>
