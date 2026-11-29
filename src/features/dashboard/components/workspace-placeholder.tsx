@@ -1,13 +1,13 @@
 "use client";
 
-import { EmptyState } from "../../../components/shared/empty-state";
 import { ChatView } from "../../conversations/components/chat-view";
 import { FlashcardsView } from "../../study/flashcards/components/flashcards-view";
+import { QuizzesView } from "../../study/quizzes/components/quizzes-view";
 import { SummariesView } from "../../study/summaries/components/summaries-view";
 import { useDashboardParams } from "../use-dashboard-params";
-import { ViewSwitch, VIEW_META } from "./view-switch";
+import { ViewSwitch } from "./view-switch";
 
-/** Centre zone: the view switch and the active view. Quizzes come in 4C. */
+/** Centre zone: the view switch and the active view. */
 export function WorkspacePlaceholder() {
   const { view } = useDashboardParams();
 
@@ -29,11 +29,7 @@ export function WorkspacePlaceholder() {
             ) : view === "flashcards" ? (
               <FlashcardsView />
             ) : (
-              <EmptyState
-                icon={VIEW_META[view].icon}
-                title={VIEW_META[view].label}
-                description="Test yourself with quizzes from your notes. Coming in the next step."
-              />
+              <QuizzesView />
             )}
           </div>
         </div>
