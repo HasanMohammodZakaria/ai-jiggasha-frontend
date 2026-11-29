@@ -211,7 +211,7 @@ export function SubjectList() {
           if (!open) setDeleting(null);
         }}
         title={deleting ? `Delete "${deleting.name}"?` : "Delete subject?"}
-        description="The documents in this subject are kept and move to no subject. Chats scoped to this subject lose that scope."
+        description="The documents in this subject are kept and move to no subject. Your chats are kept too."
         confirmLabel="Delete subject"
         pendingLabel="Deleting…"
         destructive

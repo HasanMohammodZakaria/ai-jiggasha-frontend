@@ -24,8 +24,12 @@ import {
   SelectValue,
 } from "../../../components/ui/select";
 import { DOCUMENT_ACCEPT, LIMITS } from "../../../lib/constants";
+import { useDashboardParams } from "../../dashboard/use-dashboard-params";
 import { useSubjects } from "../../subjects/queries";
-import { getDocumentUploadErrorMessage } from "../errors";
+import {
+  getDocumentUploadErrorMessage,
+  getExistingDocumentId,
+} from "../errors";
 import { useUploadDocument } from "../queries";
 import { validateDocumentFile } from "../validation";
 
@@ -70,6 +74,7 @@ function UploadForm({
   defaultSubjectId: string | null;
   onDone: () => void;
 }) {
+  const { setParams } = useDashboardParams();
   const upload = useUploadDocument();
   const subjects = useSubjects();
 
@@ -80,10 +85,13 @@ function UploadForm({
   );
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Set when the server says this file was uploaded before (DOCUMENT_ALREADY_EXISTS). */
+  const [existingId, setExistingId] = useState<string | null>(null);
 
   const isUploading = upload.isPending;
 
   function handleFileSelected(selected: File) {
+    setExistingId(null);
     const problem = validateDocumentFile(selected);
     if (problem) {
       setFile(null);
@@ -92,6 +100,13 @@ function UploadForm({
     }
     setError(null);
     setFile(selected);
+  }
+
+  function handleSelectExisting(id: string) {
+    // The subject filter is cleared so the existing document is not hidden by it.
+    setParams({ doc: id, subject: null });
+    toast.success("Selected your existing document");
+    onDone();
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -110,6 +125,7 @@ function UploadForm({
     }
 
     setError(null);
+    setExistingId(null);
     setProgress(0);
 
     try {
@@ -126,6 +142,7 @@ function UploadForm({
     } catch (uploadError) {
       setProgress(null);
       setError(getDocumentUploadErrorMessage(uploadError));
+      setExistingId(getExistingDocumentId(uploadError));
     }
   }
 
@@ -192,9 +209,20 @@ function UploadForm({
       ) : null}
 
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
+        <div role="alert" className="grid gap-2">
+          <p className="text-sm text-destructive">{error}</p>
+          {existingId ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-fit"
+              onClick={() => handleSelectExisting(existingId)}
+            >
+              Select the existing document
+            </Button>
+          ) : null}
+        </div>
       ) : null}
 
       <DialogFooter>

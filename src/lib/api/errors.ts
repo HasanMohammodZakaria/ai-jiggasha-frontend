@@ -32,6 +32,7 @@ type ApiErrorInit = {
   code: string;
   message: string;
   details?: ValidationDetail[];
+  rawDetails?: unknown;
   isNetworkError?: boolean;
   isTimeout?: boolean;
 };
@@ -40,7 +41,10 @@ type ApiErrorInit = {
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
+  /** Validation list, only when `details` has the { path, message } shape. */
   readonly details?: ValidationDetail[];
+  /** `details` exactly as the server sent it, for errors that carry other data (for example a document id). */
+  readonly rawDetails?: unknown;
   readonly isNetworkError: boolean;
   readonly isTimeout: boolean;
 
@@ -50,6 +54,7 @@ export class ApiError extends Error {
     this.status = init.status;
     this.code = init.code;
     this.details = init.details;
+    this.rawDetails = init.rawDetails;
     this.isNetworkError = init.isNetworkError ?? false;
     this.isTimeout = init.isTimeout ?? false;
   }
@@ -122,6 +127,7 @@ export function normalizeApiError(error: unknown): ApiError {
         message:
           typeof body.message === "string" ? body.message : "Request failed.",
         details: readDetails(body.details),
+        rawDetails: body.details,
       });
     }
 
