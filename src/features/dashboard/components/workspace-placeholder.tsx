@@ -2,22 +2,23 @@
 
 import { EmptyState } from "../../../components/shared/empty-state";
 import { ChatView } from "../../conversations/components/chat-view";
+import { SummariesView } from "../../study/summaries/components/summaries-view";
 import {
   useDashboardParams,
   type DashboardView,
 } from "../use-dashboard-params";
 import { ViewSwitch, VIEW_META } from "./view-switch";
 
-const PLACEHOLDER_TEXT: Record<Exclude<DashboardView, "chat">, string> = {
-  summaries:
-    "Generate and read summaries of your documents. Coming in the study tools step.",
-  flashcards:
-    "Study flashcards made from your notes. Coming in the study tools step.",
+const PLACEHOLDER_TEXT: Record<
+  Exclude<DashboardView, "chat" | "summaries">,
+  string
+> = {
+  flashcards: "Study flashcards made from your notes. Coming in the next step.",
   quizzes:
-    "Test yourself with quizzes from your notes. Coming in the study tools step.",
+    "Test yourself with quizzes from your notes. Coming in the next step.",
 };
 
-/** Centre zone: the view switch and the active view. Study views are filled in by step 4. */
+/** Centre zone: the view switch and the active view. Flashcards and quizzes come in 4B and 4C. */
 export function WorkspacePlaceholder() {
   const { view } = useDashboardParams();
 
@@ -34,11 +35,15 @@ export function WorkspacePlaceholder() {
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-6 sm:px-6">
           <div className="mx-auto w-full max-w-3xl">
-            <EmptyState
-              icon={VIEW_META[view].icon}
-              title={VIEW_META[view].label}
-              description={PLACEHOLDER_TEXT[view]}
-            />
+            {view === "summaries" ? (
+              <SummariesView />
+            ) : (
+              <EmptyState
+                icon={VIEW_META[view].icon}
+                title={VIEW_META[view].label}
+                description={PLACEHOLDER_TEXT[view]}
+              />
+            )}
           </div>
         </div>
       )}

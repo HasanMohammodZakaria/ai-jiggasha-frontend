@@ -31,3 +31,15 @@ export function formatLanguage(code: string): string {
     return code;
   }
 }
+
+/** "Nov 29, 2026, 3:05 PM". Returns an empty string for an invalid date. */
+export function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
