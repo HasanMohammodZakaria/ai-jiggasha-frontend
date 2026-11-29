@@ -1,20 +1,12 @@
 "use client";
 
-import { BookMarked } from "lucide-react";
+import { SourcesInspector } from "../../citations/components/sources-inspector";
 
-import { EmptyState } from "../../../components/shared/empty-state";
-
-/** Sources inspector. Placeholder until step 3D. */
+/** Sources inspector, shown docked (xl and up) or inside the right drawer. */
 export function RightPanel() {
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        <EmptyState
-          icon={BookMarked}
-          title="No source selected"
-          description="Select a citation to see where an answer came from."
-        />
-      </div>
+      <SourcesInspector />
     </div>
   );
 }

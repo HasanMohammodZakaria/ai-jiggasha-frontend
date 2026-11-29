@@ -13,6 +13,9 @@ export const LIMITS = {
   subjectName: { max: 100 },
   subjectDescription: { max: 500 },
   documentTitle: { max: 255 },
+  conversationTitle: { max: 200 },
+  messageMax: 2000,
+  scopeDocumentsMax: 20,
   avatarMaxBytes: 2 * MB,
   documentMaxMb: env.NEXT_PUBLIC_DOCUMENT_MAX_MB,
   documentMaxBytes: env.NEXT_PUBLIC_DOCUMENT_MAX_MB * MB,
@@ -25,3 +28,10 @@ export const DOCUMENT_POLL_SLOW_MS = 8_000;
 export const DOCUMENT_POLL_SLOW_AFTER_MS = 60_000;
 
 export const DOCUMENT_ACCEPT = ".pdf,.docx";
+
+/** Chat list size (the API maximum) and the document picker in the new chat dialog. */
+export const CHAT_PAGE_SIZE = 50;
+export const DOCUMENT_PICKER_LIMIT = 50;
+
+/** How long the composer stays disabled after a 429. */
+export const RATE_COOLDOWN_MS = 8_000;

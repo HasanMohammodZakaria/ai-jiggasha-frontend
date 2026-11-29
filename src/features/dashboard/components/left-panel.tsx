@@ -2,17 +2,16 @@
 
 import { FolderOpen, MessageSquare } from "lucide-react";
 
-import { EmptyState } from "../../../components/shared/empty-state";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "../../../components/ui/tabs";
-import { LibraryTab } from "@/features/documents/components/library-tab";
-//import { LibraryTab } from "./library-tab";
+import { ChatList } from "../../conversations/components/chat-list";
+import { LibraryTab } from "./library-tab";
 
-/** Library (subjects and documents) and Chats. The Chats tab is filled in by step 3D. */
+/** Library (subjects and documents) and Chats (history). */
 export function LeftPanel() {
   return (
     <Tabs defaultValue="library" className="flex h-full min-h-0 flex-col gap-0">
@@ -40,12 +39,8 @@ export function LeftPanel() {
       <TabsContent value="library" className="min-h-0 flex-1 overflow-y-auto">
         <LibraryTab />
       </TabsContent>
-      <TabsContent value="chats" className="min-h-0 flex-1 overflow-y-auto p-3">
-        <EmptyState
-          icon={MessageSquare}
-          title="Your chats"
-          description="Past conversations will appear here."
-        />
+      <TabsContent value="chats" className="min-h-0 flex-1 overflow-y-auto">
+        <ChatList />
       </TabsContent>
     </Tabs>
   );

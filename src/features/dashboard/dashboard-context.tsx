@@ -15,6 +15,12 @@ import { useMediaQuery } from "../../hooks/use-media-query";
 const LG_QUERY = "(min-width: 64rem)";
 const XL_QUERY = "(min-width: 80rem)";
 
+/** The citation the student selected: one source of one assistant message. */
+export type ActiveCitation = {
+  messageId: string;
+  sourceId: string;
+};
+
 type DashboardUiValue = {
   /** Left panel is docked from 1024px, a drawer below. */
   isLg: boolean;
@@ -30,10 +36,10 @@ type DashboardUiValue = {
   rightCollapsed: boolean;
   /** Opens the drawer below xl, collapses or expands the docked panel from xl. */
   toggleRight: () => void;
-  /** Selected source in the inspector. It survives resizing across breakpoints. */
-  activeSourceId: string | null;
+  /** Selected citation in the inspector. It survives resizing across breakpoints. */
+  activeCitation: ActiveCitation | null;
   /** Selects a source and makes the right panel visible. */
-  openSource: (sourceId: string) => void;
+  openSource: (messageId: string, sourceId: string) => void;
   clearActiveSource: () => void;
 };
 
@@ -54,7 +60,9 @@ export function DashboardUiProvider({ children }: { children: ReactNode }) {
   const [leftOpen, setLeftOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
   const [rightCollapsed, setRightCollapsed] = useState(false);
-  const [activeSourceId, setActiveSourceId] = useState<string | null>(null);
+  const [activeCitation, setActiveCitation] = useState<ActiveCitation | null>(
+    null,
+  );
 
   // Close a drawer when its panel becomes docked, so it does not pop open again
   // when the window shrinks later. Selected source and chat are left untouched.
@@ -80,8 +88,8 @@ export function DashboardUiProvider({ children }: { children: ReactNode }) {
   }, [isXl]);
 
   const openSource = useCallback(
-    (sourceId: string) => {
-      setActiveSourceId(sourceId);
+    (messageId: string, sourceId: string) => {
+      setActiveCitation({ messageId, sourceId });
       if (isXl) {
         setRightCollapsed(false);
       } else {
@@ -91,7 +99,7 @@ export function DashboardUiProvider({ children }: { children: ReactNode }) {
     [isXl],
   );
 
-  const clearActiveSource = useCallback(() => setActiveSourceId(null), []);
+  const clearActiveSource = useCallback(() => setActiveCitation(null), []);
 
   const value = useMemo<DashboardUiValue>(
     () => ({
@@ -104,7 +112,7 @@ export function DashboardUiProvider({ children }: { children: ReactNode }) {
       setRightOpen,
       rightCollapsed,
       toggleRight,
-      activeSourceId,
+      activeCitation,
       openSource,
       clearActiveSource,
     }),
@@ -116,7 +124,7 @@ export function DashboardUiProvider({ children }: { children: ReactNode }) {
       rightOpen,
       rightCollapsed,
       toggleRight,
-      activeSourceId,
+      activeCitation,
       openSource,
       clearActiveSource,
     ],
