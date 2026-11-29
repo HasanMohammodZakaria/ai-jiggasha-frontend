@@ -7,6 +7,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "../../../components/ui/sheet";
+import { DocumentStatusWatcher } from "../../documents/components/document-status-watcher";
 import { useDashboardUi } from "../dashboard-context";
 import { AppHeader } from "./app-header";
 import { LeftPanel } from "./left-panel";
@@ -35,6 +36,8 @@ export function DashboardShell() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-canvas">
+      {/* Always mounted, so polling and "ready" toasts also work while the drawer is closed. */}
+      <DocumentStatusWatcher />
       <AppHeader />
 
       <div className="flex min-h-0 flex-1">

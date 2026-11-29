@@ -19,3 +19,15 @@ export function formatFileSize(bytes: number): string {
   }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+/** "bn" becomes "Bangla". Anything that is not a language code is returned as it is. */
+export function formatLanguage(code: string): string {
+  if (!/^[a-z]{2,3}(-[a-z]+)?$/i.test(code)) {
+    return code;
+  }
+  try {
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}

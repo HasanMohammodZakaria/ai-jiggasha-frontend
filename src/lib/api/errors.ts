@@ -14,6 +14,11 @@ export const ERROR_CODES = {
   INCORRECT_CURRENT_PASSWORD: "INCORRECT_CURRENT_PASSWORD",
   INVALID_RESET_TOKEN: "INVALID_RESET_TOKEN",
   EMAIL_ALREADY_USED: "EMAIL_ALREADY_USED",
+  SUBJECT_NAME_TAKEN: "SUBJECT_NAME_TAKEN",
+  DOCUMENT_ALREADY_EXISTS: "DOCUMENT_ALREADY_EXISTS",
+  DOCUMENT_NOT_READY: "DOCUMENT_NOT_READY",
+  DOCUMENT_UPLOAD_FAILED: "DOCUMENT_UPLOAD_FAILED",
+  NO_READABLE_TEXT: "NO_READABLE_TEXT",
   CSRF_BLOCKED: "CSRF_BLOCKED",
   PAYLOAD_TOO_LARGE: "PAYLOAD_TOO_LARGE",
   UNSUPPORTED_FILE_TYPE: "UNSUPPORTED_FILE_TYPE",
@@ -81,7 +86,11 @@ export function normalizeApiError(error: unknown): ApiError {
   }
 
   if (axios.isCancel(error)) {
-    return new ApiError({ status: 0, code: "CANCELLED", message: "The request was cancelled." });
+    return new ApiError({
+      status: 0,
+      code: "CANCELLED",
+      message: "The request was cancelled.",
+    });
   }
 
   if (axios.isAxiosError(error)) {
@@ -110,14 +119,16 @@ export function normalizeApiError(error: unknown): ApiError {
       return new ApiError({
         status,
         code: body.code,
-        message: typeof body.message === "string" ? body.message : "Request failed.",
+        message:
+          typeof body.message === "string" ? body.message : "Request failed.",
         details: readDetails(body.details),
       });
     }
 
     return new ApiError({
       status,
-      code: status >= 500 ? ERROR_CODES.INTERNAL_ERROR : ERROR_CODES.UNKNOWN_ERROR,
+      code:
+        status >= 500 ? ERROR_CODES.INTERNAL_ERROR : ERROR_CODES.UNKNOWN_ERROR,
       message: "Request failed.",
     });
   }
@@ -132,7 +143,10 @@ export function normalizeApiError(error: unknown): ApiError {
 const GENERIC_MESSAGE = "Something went wrong. Please try again.";
 
 /** A string that is safe to show to a student. */
-export function getErrorMessage(error: unknown, fallback: string = GENERIC_MESSAGE): string {
+export function getErrorMessage(
+  error: unknown,
+  fallback: string = GENERIC_MESSAGE,
+): string {
   const apiError = normalizeApiError(error);
 
   switch (apiError.code) {

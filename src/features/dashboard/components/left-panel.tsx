@@ -9,8 +9,10 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../../components/ui/tabs";
+import { LibraryTab } from "@/features/documents/components/library-tab";
+//import { LibraryTab } from "./library-tab";
 
-/** Library (subjects and documents) and Chats. Placeholder content until steps 3C and 3D. */
+/** Library (subjects and documents) and Chats. The Chats tab is filled in by step 3D. */
 export function LeftPanel() {
   return (
     <Tabs defaultValue="library" className="flex h-full min-h-0 flex-col gap-0">
@@ -35,15 +37,8 @@ export function LeftPanel() {
         </TabsList>
       </div>
 
-      <TabsContent
-        value="library"
-        className="min-h-0 flex-1 overflow-y-auto p-3"
-      >
-        <EmptyState
-          icon={FolderOpen}
-          title="Your library"
-          description="Subjects and uploaded notes will appear here."
-        />
+      <TabsContent value="library" className="min-h-0 flex-1 overflow-y-auto">
+        <LibraryTab />
       </TabsContent>
       <TabsContent value="chats" className="min-h-0 flex-1 overflow-y-auto p-3">
         <EmptyState
