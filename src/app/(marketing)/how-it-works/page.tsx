@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 
 import { ActionLink } from "../../../features/landing/components/action-link";
 import { CtaSection } from "../../../features/landing/components/cta-section";
-import { DetailSection } from "../../../features/landing/components/detail-section";
-import { FeatureCard } from "../../../features/landing/components/feature-card";
+import { FeatureSplit } from "../../../features/landing/components/feature-split";
 import { LandingSection } from "../../../features/landing/components/landing-section";
+import { NumberedGrid } from "../../../features/landing/components/numbered-grid";
 import { PageHero } from "../../../features/landing/components/page-hero";
+import { ScenarioCard } from "../../../features/landing/components/scenario-card";
 import { SectionHeader } from "../../../features/landing/components/section-header";
-import { SCENARIOS, WORKFLOW_STEPS } from "../../../features/landing/content";
+import { WORKFLOW_VISUALS } from "../../../features/landing/components/workflow-visuals";
+import {
+  PIPELINE,
+  SCENARIOS,
+  WORKFLOW_STEPS,
+} from "../../../features/landing/content";
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -26,25 +32,41 @@ export default function HowItWorksPage() {
       </PageHero>
 
       {WORKFLOW_STEPS.map((step, index) => (
-        <DetailSection
+        <FeatureSplit
           key={step.title}
+          id={`step-${index + 1}`}
+          eyebrow={`Step ${index + 1}`}
           icon={step.icon}
           title={step.title}
           description={step.description}
           points={step.points}
+          visualTitle={WORKFLOW_VISUALS[index].title}
+          visual={WORKFLOW_VISUALS[index].node}
+          reverse={index % 2 === 1}
           tinted={index % 2 === 1}
         />
       ))}
 
       <LandingSection>
         <SectionHeader
+          align="center"
+          eyebrow="Behind the scenes"
+          title="What happens after you upload"
+          description="Four stages turn a file into something you can ask questions about."
+        />
+        <NumberedGrid items={PIPELINE} columns={4} />
+      </LandingSection>
+
+      <LandingSection tinted>
+        <SectionHeader
+          align="center"
           eyebrow="Use cases"
           title="Practical ways students use it"
           description="The same workflow fits different kinds of studying."
         />
         <div className="grid gap-4 md:grid-cols-3">
           {SCENARIOS.map((item) => (
-            <FeatureCard key={item.title} {...item} />
+            <ScenarioCard key={item.title} {...item} />
           ))}
         </div>
       </LandingSection>
