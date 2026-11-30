@@ -5,7 +5,13 @@ import { PageContainer } from "../shared/page-container";
 import { Separator } from "../ui/separator";
 import { NAV_LINKS, type NavLink } from "./nav-links";
 
+const PRODUCT_LINKS: readonly NavLink[] = [
+  { label: "Home", href: "/" },
+  ...NAV_LINKS,
+];
+
 const ACCOUNT_LINKS: readonly NavLink[] = [
+  { label: "Study workspace", href: "/dashboard" },
   { label: "Log in", href: "/login" },
   { label: "Create account", href: "/register" },
   { label: "Forgot password", href: "/forgot-password" },
@@ -50,7 +56,7 @@ export function SiteFooter() {
               shows where each answer came from.
             </p>
           </div>
-          <FooterColumn title="Product" links={NAV_LINKS} />
+          <FooterColumn title="Product" links={PRODUCT_LINKS} />
           <FooterColumn title="Account" links={ACCOUNT_LINKS} />
         </div>
 
