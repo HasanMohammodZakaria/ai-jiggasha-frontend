@@ -30,10 +30,11 @@ function describeScope(
       return "All my notes";
     case "SUBJECT":
       return subjectName ? `Subject: ${subjectName}` : "One subject";
-    case "DOCUMENTS":
-      return `${conversation.documentCount} selected ${
-        conversation.documentCount === 1 ? "document" : "documents"
-      }`;
+    case "DOCUMENTS": {
+      const count = conversation.documents.length || conversation.documentCount;
+      if (count === 0) return "Documents were deleted";
+      return `${count} selected ${count === 1 ? "document" : "documents"}`;
+    }
   }
 }
 
