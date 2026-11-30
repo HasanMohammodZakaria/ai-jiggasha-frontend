@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { NavItem } from "./nav-item";
 
 import { useCurrentUser } from "../../features/auth/queries";
 import { cn } from "../../lib/utils";
@@ -54,12 +55,12 @@ export function MobileNav() {
         <nav aria-label="Mobile" className="flex flex-col gap-1 p-4">
           {NAV_LINKS.map((link) => (
             <SheetClose asChild key={link.href}>
-              <Link
-                href={link.href}
-                className="flex h-11 items-center rounded-md px-3 text-base text-foreground transition-colors hover:bg-accent"
-              >
-                {link.label}
-              </Link>
+              <NavItem
+                link={link}
+                className="flex h-11 items-center rounded-md px-3 text-base transition-colors"
+                activeClassName="bg-accent-soft font-medium text-foreground"
+                inactiveClassName="text-foreground hover:bg-accent"
+              />
             </SheetClose>
           ))}
         </nav>
@@ -67,21 +68,30 @@ export function MobileNav() {
         <div className="mt-auto flex flex-col gap-2 border-t border-border p-4 sm:hidden">
           {user ? (
             <SheetClose asChild>
-              <Link href="/dashboard" className={cn(buttonVariants(), "h-11 w-full")}>
+              <Link
+                href="/dashboard"
+                className={cn(buttonVariants(), "h-11 w-full")}
+              >
                 Dashboard
               </Link>
             </SheetClose>
           ) : (
             <>
               <SheetClose asChild>
-                <Link href="/register" className={cn(buttonVariants(), "h-11 w-full")}>
+                <Link
+                  href="/register"
+                  className={cn(buttonVariants(), "h-11 w-full")}
+                >
                   Get started
                 </Link>
               </SheetClose>
               <SheetClose asChild>
                 <Link
                   href="/login"
-                  className={cn(buttonVariants({ variant: "outline" }), "h-11 w-full")}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "h-11 w-full",
+                  )}
                 >
                   Log in
                 </Link>
